@@ -26,6 +26,19 @@ export const QuillEditor = ({
     };
   }, []);
 
+  // Enable native text selection/copy in read-only mode
+  useEffect(() => {
+    if (!quillRef.current) return;
+    const editor = quillRef.current.getEditor();
+    if (readOnly) {
+      editor.root.style.userSelect = "text";
+      editor.root.style.webkitUserSelect = "text";
+    } else {
+      editor.root.style.userSelect = "";
+      editor.root.style.webkitUserSelect = "";
+    }
+  }, [readOnly, sheetId]);
+
   // 1. Handle sheet changes (initial load of a sheet)
   useEffect(() => {
     if (!quillRef.current) return;

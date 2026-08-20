@@ -1,4 +1,5 @@
 import React from "react";
+import { PanelLeftOpen } from "lucide-react";
 import { Sidebar } from "../../components/Sidebar/Sidebar";
 import { TabBar } from "../../components/TabBar/TabBar";
 import { Header } from "../../components/Header/Header";
@@ -215,6 +216,17 @@ export default function DashboardPage() {
           </div>
         )}
       </main>
+
+      {/* Mobile Sidebar Toggle FAB */}
+      {!sidebarOpen && (
+        <button
+          className="sidebar-fab"
+          onClick={() => setSidebarOpen(true)}
+          aria-label="Open sidebar"
+        >
+          <PanelLeftOpen size={20} />
+        </button>
+      )}
 
       {/* Save / Archive Live Sheet Modal */}
       <SaveLiveSheetModal

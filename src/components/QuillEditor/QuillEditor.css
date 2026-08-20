@@ -27,8 +27,6 @@
   font-size: 15px;
   color: var(--text-color);
   background-color: var(--bg-color);
-  height: 100%;
-  min-height: 70vh;
   flex: 1;
   overflow-y: auto;
 }
@@ -49,6 +47,12 @@
 
 .quill-wrapper.read-only .ql-container.ql-snow {
   border-top: 1px solid var(--border-color) !important;
+}
+
+.quill-wrapper.read-only .ql-editor {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  cursor: text !important;
 }
 
 /* Quill pre/code formatting custom styles */
